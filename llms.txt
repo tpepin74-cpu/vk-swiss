@@ -1,19 +1,18 @@
 # VK Swiss
 
-> Maison suisse de compléments alimentaires qui associe le ghee (beurre clarifié) issu de lait suisse à six plantes de la tradition ayurvédique. Gélules, 1 par jour, pots de 30. Fabriqué en Suisse, distribué par AXES Sàrl (Bassecourt, Jura). Pas de vente en ligne : disponible dans plus de 120 pharmacies et drogueries en Suisse. VK Swiss ne revendique aucun effet sur la santé.
+> Maison suisse de compléments alimentaires qui associe le ghee (beurre clarifié) produit en Suisse à partir de lait suisse à six plantes de la tradition ayurvédique. Gélules, 1 par jour, pots de 30. Fabriqué en Suisse, distribué par AXES Sàrl (Bassecourt, Jura). Pas de vente en ligne : disponible dans plus de 120 pharmacies et drogueries en Suisse.
 
 ## Produits
-- [Ashwagandha KSM-66® & ghee suisse](https://www.vk-swiss.ch/produits/ashwagandha.html): Extrait de racine d'ashwagandha KSM-66® (340 mg), standardisé à 5 % de withanolides, et 510 mg de ghee issu de lait suisse, par gélule. Plante : Withania somnifera (L.) Dunal (racine), origine Inde. Allergènes : lait, poisson.
-- [Shilajit & ghee suisse](https://www.vk-swiss.ch/produits/shilajit.html): Extrait de shilajit (340 mg), dont 170 mg d'acide fulvique, et 500 mg de ghee issu de lait suisse, par gélule. Plante : Asphaltum punjabianum (mumijo) (résine minérale purifiée), origine Himalaya (Inde). Allergènes : lait, poisson.
-- [Bacopa (brahmi) & ghee suisse](https://www.vk-swiss.ch/produits/bacopa.html): Extrait de Bacopa monnieri (200 mg), standardisé à 20 % de bacosides, et 500 mg de ghee issu de lait suisse, par gélule. Plante : Bacopa monnieri (L.) Wettst. (parties aériennes), origine Inde. Allergènes : lait, poisson.
-- [Shatavari & ghee suisse](https://www.vk-swiss.ch/produits/shatavari.html): Poudre de racine de shatavari (350 mg) et 420 mg de ghee issu de lait suisse, par gélule. Plante : Asparagus racemosus Willd. (racine), origine Inde. Allergènes : lait, poisson.
-- [Tribulus & ghee suisse](https://www.vk-swiss.ch/produits/tribulus.html): Extrait de Tribulus terrestris (350 mg), dont 315 mg de saponines, et 500 mg de ghee issu de lait suisse, par gélule. Plante : Tribulus terrestris L. (parties aériennes et fruits), origine Asie. Allergènes : lait, poisson.
-- [Curcuma, pipérine & ghee suisse](https://www.vk-swiss.ch/produits/curcuma.html): Poudre de curcuma (340 mg), pipérine extraite du poivre noir et 493 mg de ghee issu de lait suisse, par gélule. Plante : Curcuma longa L. + Piper nigrum L. (rhizome ; fruit (poivre noir)), origine Inde, Asie. Allergènes : lait, poisson.
+- [Ashwagandha KSM-66® & ghee suisse](https://www.vk-swiss.ch/produits/ashwagandha.html): Extrait de racine KSM-66® standardisé à 5 % de withanolides, uni à 510 mg de ghee suisse. Plante : Withania somnifera, origine Inde.
+- [Shilajit naturel & ghee suisse](https://www.vk-swiss.ch/produits/shilajit.html): 340 mg d'extrait de shilajit, dont 170 mg d'acide fulvique, uni à 500 mg de ghee suisse. Plante : Asphaltum punjabianum, origine Inde.
+- [Bacopa (Brahmi) & ghee suisse](https://www.vk-swiss.ch/produits/bacopa.html): 200 mg d'extrait de Bacopa monnieri standardisé à 20 % de bacosides, uni à 500 mg de ghee suisse. Plante : Bacopa monnieri, origine Inde.
+- [Shatavari & ghee suisse](https://www.vk-swiss.ch/produits/shatavari.html): 350 mg de poudre de shatavari unis à 420 mg de ghee suisse. Plante : Asparagus racemosus Willd., origine Inde.
+- [Tribulus & ghee suisse](https://www.vk-swiss.ch/produits/tribulus.html): 350 mg d'extrait de Tribulus terrestris, dont 315 mg de saponines, uni à 500 mg de ghee suisse. Plante : Tribulus terrestris, origine Asie.
+- [Curcuma, pipérine & ghee suisse](https://www.vk-swiss.ch/produits/curcuma.html): 340 mg de curcuma associés à la pipérine du poivre noir et à 493 mg de ghee suisse. Plante : Curcuma longa + Piper nigrum, origine Inde / Asie.
 
 ## Pages clés
 - [Guide Ayurvéda & ghee](https://www.vk-swiss.ch/ayurveda.html)
 - [La Maison et le ghee suisse](https://www.vk-swiss.ch/maison.html)
-- [Où trouver VK Swiss](https://www.vk-swiss.ch/points-de-vente.html)
-- [Informations réglementaires](https://www.vk-swiss.ch/informations-reglementaires.html)
+- [Points de vente](https://www.vk-swiss.ch/points-de-vente.html)
 - [FAQ](https://www.vk-swiss.ch/faq.html)
 - [Contact](https://www.vk-swiss.ch/contact.html): +41 79 289 04 49, info@vk-swiss.ch
