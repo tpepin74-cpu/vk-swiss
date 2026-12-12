@@ -36,20 +36,10 @@ for p in PRODUCTS:
     add(f"{s}-prix", base + " " + ASPECTS["prix"], f"Prix {n}",
         f"<strong>{n}</strong> est disponible en pharmacie et en droguerie (pot de 30 gélules). Ce site ne vend pas en ligne : indiquez-moi votre ville ou votre NPA pour trouver le point de vente le plus proche.", [["Trouver un point de vente", "points-de-vente.html"]], f"Point de vente ({n})", s, "prix")
 
-# --- Recommandations par besoin (formulation prudente, usage traditionnel) ---
-NEEDS = [
-  ("shilajit", "energie fatigue fatigue vitalite tonus forme epuise sport endurance effort coup de barre"),
-  ("bacopa", "concentration memoire examen etude etudiant clarte esprit mental intellectuel focus"),
-  ("ashwagandha", "stress calme serenite anxiete detente sommeil dormir nerveux zen equilibre adaptogene relaxation"),
-  ("shatavari", "femme feminin cycle regles menopause hormone feminine bien-etre feminin"),
-  ("tribulus", "homme masculin libido virilite musculation muscle testosterone performance"),
-  ("curcuma", "digestion articulation curcumine epice poivre rituel quotidien inflammation"),
-]
-for slug, kw in NEEDS:
-    p = P(slug)
-    add(f"need-{slug}", kw + " conseil recommander quel produit choisir formule besoin", f"Conseil : {p['name']}",
-        f"Dans notre collection, cette intention correspond à <strong>{p['full']}</strong> : {p['tagline']}<br>{p['short']}<br><br><small>Les compléments alimentaires ne remplacent pas un avis médical : en cas de problème de santé, parlez-en à votre médecin.</small>",
-        [[f"Découvrir {p["name"]}", "produits/%s.html" % slug], ["Comparer les 6 formules", "ayurveda.html#choisir"]], f"Conseil formule ({p['name']})", slug, "need")
+# --- Questions par besoin : aucune recommandation liée à un effet sur la santé ---
+add("besoin", "energie fatigue vitalite tonus forme epuise sport endurance effort concentration memoire examen etude clarte mental focus stress calme serenite anxiete detente sommeil dormir nerveux zen equilibre relaxation femme feminin cycle regles menopause hormone homme masculin libido virilite musculation muscle testosterone performance digestion articulation inflammation immunite defense besoin", "Votre besoin",
+    "VK Swiss propose des compléments alimentaires : nous ne recommandons pas une formule pour un effet sur la santé, et nous ne faisons aucune promesse en ce sens. Votre pharmacien ou votre droguiste est le bon interlocuteur pour en parler. Je peux en revanche vous présenter les six plantes de la collection, leur composition et leurs précautions d'emploi.",
+    [["Voir la collection", "boutique.html"], ["Trouver un point de vente", "points-de-vente.html"]], "Question besoin / santé", sensitive=True)
 
 # --- FAQ du site ---
 for i, (q, a) in enumerate(FAQ):
@@ -81,7 +71,7 @@ add("contact", "contact telephone appeler numero mail email adresse joindre hora
     f"Appelez-nous au <a href=\"tel:{SITE['tel_href']}\">{TEL}</a> ou écrivez à <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a>. Vous pouvez aussi envoyer une demande via notre formulaire, nous vous répondons rapidement.",
     [["Formulaire de contact", "contact.html#formulaire"]], "Demande de contact")
 add("collection", "produit gamme collection catalogue liste formule tous quels", "La collection",
-    "La collection VK Swiss compte six formules, toutes associées au ghee suisse : <strong>Ashwagandha</strong> (sérénité), <strong>Shilajit</strong> (énergie), <strong>Bacopa</strong> (concentration), <strong>Shatavari</strong> (féminin), <strong>Tribulus</strong> (masculin) et <strong>Curcuma + pipérine</strong> (rituel quotidien). Pot de 30 gélules, en pharmacie et droguerie.",
+    "La collection VK Swiss compte six formules, toutes associées au ghee suisse : <strong>Ashwagandha</strong>, <strong>Shilajit</strong>, <strong>Bacopa</strong>, <strong>Shatavari</strong>, <strong>Tribulus</strong> et <strong>Curcuma + pipérine</strong>. Pot de 30 gélules, en pharmacie et droguerie.",
     [["Voir la collection", "boutique.html"]], "Question collection")
 add("combiner", "combiner associer plusieurs deux ensemble cumuler melanger meme temps", "Combiner des formules",
     "Chaque formule est pensée pour être prise seule, à raison d'une gélule par jour. Avant d'en associer plusieurs, surtout en cas de traitement, demandez conseil à votre pharmacien ou appelez-nous.", [], "Combiner des formules", sensitive=True)
@@ -99,7 +89,7 @@ add("poids", "maigrir mincir minceur poids kilo regime perte perdre graisse brul
     "Aucune formule VK Swiss n'est conçue pour la perte de poids, et nous ne faisons pas de promesse en ce sens. Pour un accompagnement, parlez-en à votre médecin ou à un diététicien. Nous pouvons en revanche vous présenter nos six formules et leurs usages traditionnels.",
     [["Voir la collection", "boutique.html"]], "Question poids")
 add("choisir", "choisir choix aide aider hesite hesitation conseil conseiller quelle formule laquelle prendre recommander debuter commencer", "Choisir sa formule",
-    "Chaque formule correspond à une intention : <strong>Shilajit</strong> pour l'énergie, <strong>Bacopa</strong> pour la concentration, <strong>Ashwagandha</strong> pour la sérénité, <strong>Shatavari</strong> pour le bien-être féminin, <strong>Tribulus</strong> pour la vitalité masculine et <strong>Curcuma</strong> pour un rituel quotidien. Dites-moi ce que vous recherchez (par ex. « je manque d'énergie ») et je vous oriente.",
+    "Les six formules associent chacune une plante de la tradition ayurvédique au ghee suisse : <strong>Ashwagandha</strong>, <strong>Shilajit</strong>, <strong>Bacopa</strong>, <strong>Shatavari</strong>, <strong>Tribulus</strong> et <strong>Curcuma</strong>. Je peux vous présenter chaque plante, sa composition et ses précautions. Pour un conseil personnalisé, parlez-en à votre pharmacien ou appelez-nous.",
     [["Comparer les 6 formules", "ayurveda.html#choisir"]], "Aide au choix d'une formule")
 add("hello", "bonjour salut hello bonsoir coucou aide aider", "Bonjour",
     "Bonjour ! Je réponds à vos questions sur les formules VK Swiss, le ghee suisse, les précautions d'emploi, et nos points de vente. Que souhaitez-vous savoir ?", [], "Demande de conseil")
@@ -107,5 +97,5 @@ add("hello", "bonjour salut hello bonsoir coucou aide aider", "Bonjour",
 # --- Points de vente (index pour la recherche par ville / NPA) ---
 STORE_LIST = [[n, a, c] for c, lst in STORES.items() for n, a in lst]
 
-SUGGEST = ["Quelle formule contre la fatigue ?", "Qu'est-ce que le ghee ?", "Je suis enceinte, puis-je en prendre ?",
+SUGGEST = ["Quelles sont les six plantes ?", "Qu'est-ce que le ghee ?", "Je suis enceinte, puis-je en prendre ?",
            "Pharmacie à Lausanne", "Où acheter VK Swiss ?"]
