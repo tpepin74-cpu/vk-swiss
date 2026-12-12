@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .story.is-moving .story__hint{opacity:0;transition:opacity .4s}
 @keyframes hint{50%{transform:translate(-50%,6px)}}
 .fin{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);width:min(1320px,96vw);display:grid;grid-template-columns:repeat(6,1fr);gap:0 1%;pointer-events:none}
-.fin~.story__chs .ch:last-child{top:16%;bottom:auto}
+.fin~.story__chs .ch:last-child{top:22%;bottom:auto}
 .fin__box{width:100%;opacity:0;transform:translateY(60px) scale(.9);filter:drop-shadow(0 28px 40px rgba(0,0,0,.35))}
 .story--dawn .story__veil{background:linear-gradient(180deg,rgba(4,14,10,.5),transparent 28%,transparent 50%,rgba(4,14,10,.78))}
 .story--night{background:#07061a}

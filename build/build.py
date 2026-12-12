@@ -152,7 +152,7 @@ def story(key, chapters, depth, obj=None, finale="", height=520, label="", labs=
     objc = f'<canvas class="story__obj" data-obj="{b}assets/3d/{obj}/" data-objframes="{OBJN.get(obj,24)}" data-objfrom="0.72" data-objto="0.99" aria-hidden="true"></canvas>' if obj else ""
     labc = "".join(f'<img class="story__lab" src="{b}assets/lab/{src}.jpg" data-from="{a}" data-to="{z}" alt="" aria-hidden="true" loading="lazy" decoding="async">' for src, a, z in labs)
     poster = f"{b}assets/story/{key}/poster.jpg"
-    return f'''<section class="story story--{u['tone']}" data-story="{b}assets/story/{key}/" data-frames="{FRAMES}" data-framesto="{framesto}" data-fx="{u['fx']}" style="--sh:{height}svh" aria-label="{e(label or u['name'])}">
+    return f'''<section class="story story--{u['tone']}" data-story="{b}assets/story/{key}/" data-framesto="{framesto}" data-fx="{u['fx']}" style="--sh:{height}svh" aria-label="{e(label or u['name'])}">
  <div class="story__stage">
   <img class="story__poster" src="{poster}" alt="" aria-hidden="true" fetchpriority="high">
   <canvas class="story__cv" aria-hidden="true"></canvas>

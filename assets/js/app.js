@@ -21,17 +21,13 @@
     st.variant = function () { return (innerWidth <= 860 || innerHeight > innerWidth) ? "m/" : "d/"; };
     st.load = function () {
       if (st.loaded) return; st.loaded = true;
-      var v = st.variant(), order = [], seen = {};
-      [24, 12, 6, 3, 2, 1].forEach(function (s) { for (var i = 0; i < st.n; i += s) if (!seen[i]) { seen[i] = 1; order.push(i); } });
-      if (!seen[st.n - 1]) order.push(st.n - 1);
-      var k = 0;
-      function next() {
-        if (k >= order.length) return;
-        var i = order[k++], im = new Image(); im.decoding = "async";
-        im.onload = function () { st.imgs[i] = im; if (i === 0) { el.classList.add("is-ready"); draw(st, true); } next(); };
-        im.onerror = next; im.src = st.base + v + pad(i) + ".webp";
-      }
-      next(); next(); next();
+      var vd = document.createElement("video");
+      vd.muted = true; vd.playsInline = true; vd.preload = "auto"; vd.setAttribute("playsinline", ""); vd.setAttribute("muted", "");
+      vd.src = st.base + st.variant().replace("/", "") + ".mp4";
+      st.vd = vd; st.seeking = false; st.want = 0;
+      vd.addEventListener("loadeddata", function () { st.ready = true; el.classList.add("is-ready"); paint(st); });
+      vd.addEventListener("seeked", function () { st.seeking = false; paint(st); if (Math.abs(vd.currentTime - st.want) > 0.03) seek(st); });
+      vd.load();
       if (st.obj) {
         var on = +st.obj.getAttribute("data-objframes") || 24, ob = st.obj.getAttribute("data-obj");
         for (var j = 0; j < on; j++) (function (j) { var im = new Image(); im.onload = function () { st.objImgs[j] = im; }; im.src = ob + pad(j) + ".webp"; })(j);
@@ -47,9 +43,12 @@
     };
     return st;
   }
+  function seek(st) { var vd = st.vd; if (!vd || !st.ready || st.seeking || !vd.duration) return; var t = Math.min(vd.duration - 0.02, st.want); if (Math.abs(vd.currentTime - t) < 0.02) return; st.seeking = true; vd.currentTime = t; }
+  function paint(st) { if (!st.vd || !st.ready) return; st.ctx.clearRect(0, 0, st.cv.width, st.cv.height); cover(st.ctx, st.vd, st.cv.width, st.cv.height, st.zoom || 1); }
   function nearest(arr, i, n) { if (arr[i]) return arr[i]; for (var d = 1; d < n; d++) { if (arr[i - d]) return arr[i - d]; if (arr[i + d]) return arr[i + d]; } return null; }
   function cover(ctx, im, w, h, z) {
-    var s = Math.max(w / im.width, h / im.height) * (z || 1), dw = im.width * s, dh = im.height * s;
+    var iw = im.videoWidth || im.width, ih = im.videoHeight || im.height; if (!iw) return;
+    var s = Math.max(w / iw, h / ih) * (z || 1), dw = iw * s, dh = ih * s;
     ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
   }
   function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
@@ -58,8 +57,9 @@
     var p = clamp(-r.top / (total || 1), 0, 1);
     if (!force && Math.abs(p - st.p) < 0.0005) return; st.p = p;
     // vidéo image par image
-    var fp = clamp(p / st.fto, 0, 1), fi = Math.round(fp * (st.n - 1)), im = nearest(st.imgs, fi, st.n);
-    if (im) { st.ctx.clearRect(0, 0, st.cv.width, st.cv.height); cover(st.ctx, im, st.cv.width, st.cv.height, 1 + 0.06 * fp); }
+    var fp = clamp(p / st.fto, 0, 1);
+    st.zoom = 1 + 0.06 * fp;
+    if (st.vd && st.vd.duration) { st.want = fp * st.vd.duration; if (Math.abs(st.vd.currentTime - st.want) > 0.03) seek(st); else if (force) paint(st); }
     // plans laboratoire
     st.labs.forEach(function (l, i) {
       var a = +l.dataset.from, b = +l.dataset.to, t = seg(p, a, b), last = b >= 0.999;
