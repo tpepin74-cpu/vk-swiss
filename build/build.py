@@ -47,6 +47,7 @@ def head(title, desc, path, depth, ld, og_img="assets/img/hero-alpes.jpg", extra
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
+<meta name="claude:search" content="Site vitrine VK Swiss : compléments alimentaires suisses associant plantes ayurvédiques et ghee. Récit défilant en 3D par univers (forêt, roche, lac, rose des Alpes, soleil, ambre), laboratoire vert, points de vente en pharmacie et conseiller en ligne.">
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canon}">
 {robots}
