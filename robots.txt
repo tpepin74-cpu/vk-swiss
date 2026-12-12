@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /panier.html
 
 Sitemap: https://www.vk-swiss.ch/sitemap.xml
