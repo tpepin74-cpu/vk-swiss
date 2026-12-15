@@ -169,18 +169,39 @@
   /* ---------- Pop-up film ---------- */
   var pop = $("#pop"), force = /[?&]popup=1/.test(location.search);
   if (pop && pop.showModal && (force || !/points-de-vente|mentions-legales|confidentialite|contact/.test(location.pathname))) {
-    var seen = 0; try { seen = +localStorage.getItem("vk_pop") || 0; } catch (e) {}
+    var seen = 0; try { seen = +localStorage.getItem("vk_pop2") || 0; } catch (e) {}
     var pv = $("video", pop);
+    var snd = $(".pop__sound", pop);
+    /* Le navigateur peut refuser le son sans action du visiteur : départ muet, puis son au premier geste */
+    var soundOn = function (ev) {
+      if (ev.type === "keydown" && ev.key === "Escape") return;
+      if (ev.target === pop || (ev.target.closest && ev.target.closest("[data-pop-close], .pop__cta a"))) return;
+      ev.target === pv && ev.preventDefault();
+      document.removeEventListener("click", soundOn, true); document.removeEventListener("keydown", soundOn, true);
+      snd.hidden = true;
+      if (!pop.open) return;
+      pv.muted = false; pv.currentTime = 0; pv.play();
+    };
+    var playPop = function () {
+      pv.muted = false;
+      var pr = pv.play();
+      pr && pr.catch(function (err) {
+        if (err.name !== "NotAllowedError" || !pop.open) return;
+        pv.muted = true; snd.hidden = false;
+        document.addEventListener("click", soundOn, true); document.addEventListener("keydown", soundOn, true);
+        var p2 = pv.play(); p2 && p2.catch(function () {});
+      });
+    };
     var openPop = function () {
       if (pop.open) return;
       if (document.querySelector(".ast.is-open") || $(".film__frame.is-playing")) { setTimeout(openPop, 15000); return; }
-      try { localStorage.setItem("vk_pop", Date.now()); } catch (e) {}
+      try { localStorage.setItem("vk_pop2", Date.now()); } catch (e) {}
       pop.showModal();
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) { var pr = pv.play(); pr && pr.catch(function () {}); }
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) playPop();
     };
-    if (force || Date.now() - seen > 7 * 864e5) setTimeout(openPop, force ? 300 : 6000);
+    if (force || Date.now() - seen > 7 * 864e5) setTimeout(openPop, 2000);
     pop.addEventListener("click", function (ev) { if (ev.target === pop || ev.target.closest("[data-pop-close], .pop__cta a")) pop.close(); });
-    pop.addEventListener("close", function () { pv.pause(); });
+    pop.addEventListener("close", function () { pv.pause(); snd.hidden = true; document.removeEventListener("click", soundOn, true); document.removeEventListener("keydown", soundOn, true); });
   }
 
   /* ---------- Film publicitaire ---------- */

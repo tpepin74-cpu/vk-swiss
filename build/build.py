@@ -156,7 +156,7 @@ def footer(depth):
 <button class="ast-fab" type="button" data-ast-open aria-controls="ast" aria-expanded="false"><i aria-hidden="true"></i>Un conseil&nbsp;?</button>
 <dialog class="pop" id="pop" aria-labelledby="pop-t">
  <div class="pop__top"><button class="ico" type="button" data-pop-close aria-label="Fermer">{ICONS['close']}</button></div>
- <video preload="none" playsinline muted controls poster="{b}assets/img/film-mathilde-poster.jpg" aria-label="Film VK Swiss"><source src="{b}assets/video/film-mathilde-mobile.mp4" type="video/mp4"><track kind="captions" srclang="fr" label="Français" src="{b}assets/video/film-mathilde.vtt" default></video>
+ <div class="pop__film"><video preload="none" playsinline controls poster="{b}assets/img/film-mathilde-poster.jpg" aria-label="Film VK Swiss"><source src="{b}assets/video/film-mathilde-mobile.mp4" type="video/mp4"><track kind="captions" srclang="fr" label="Français" src="{b}assets/video/film-mathilde.vtt" default></video><button class="pop__sound" type="button" hidden>Activer le son</button></div>
  <div class="pop__body"><h2 class="h2" id="pop-t" tabindex="-1" autofocus>Six plantes ayurvédiques, un ghee suisse.</h2><p>Faites-vous livrer par notre partenaire Colisgo, ou passez en pharmacie.</p>
  <div class="pop__cta"><a class="btn btn--red" href="{ONLINE[0]['shop']}?utm_source=vk-swiss&amp;utm_medium=popup" target="_blank" rel="noopener">Commander en ligne</a><a class="btn btn--ghost" href="{b}points-de-vente.html?proche=1#pharmacies">Point de vente le plus proche</a></div></div>
 </dialog>
