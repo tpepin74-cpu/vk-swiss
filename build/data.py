@@ -95,7 +95,7 @@ FAQ = [
   ("Les gélules conviennent-elles aux femmes enceintes ?", "Non. Les formules VK Swiss sont déconseillées aux femmes enceintes ou allaitantes. Les personnes sous traitement médical doivent demander conseil à un spécialiste avant toute prise."),
   ("Quels sont les allergènes ?", "Le ghee est une matière grasse laitière et l'enveloppe de la gélule est en gélatine de poisson. Les gélules ne conviennent donc ni aux personnes allergiques au lait ou au poisson, ni aux régimes végétaliens."),
   ("Où sont fabriqués les produits VK Swiss ?", "Les compléments VK Swiss sont fabriqués en Suisse. Le ghee est produit en Suisse à partir de lait suisse ; les plantes proviennent de leurs régions d'origine (Inde, Asie). Les produits sont distribués par AXES Sàrl, à Bassecourt (Jura)."),
-  ("Peut-on acheter VK Swiss en ligne ?", "Non, ce site présente la Maison et ses produits. VK Swiss est disponible en pharmacie et en droguerie : consultez la page Points de vente ou demandez à votre pharmacie de le commander."),
+  ("Peut-on acheter VK Swiss en ligne ?", "Oui, chez notre partenaire Colisgo, le marché en ligne des producteurs du Jura : les liens sont sur la page Points de vente. VK Swiss est aussi disponible en pharmacie et en droguerie. Ce site présente la Maison et ses produits, il n'encaisse aucune commande."),
   ("Où trouver VK Swiss en pharmacie ?", "VK Swiss est disponible dans plus de 120 pharmacies et drogueries en Suisse (Jura, Berne, Valais, Genève, Vaud, Neuchâtel, Fribourg, Tessin, Zurich, Bâle…), ainsi qu'en France, à Monaco, en Italie, au Luxembourg et en Belgique. Consultez la page Points de vente."),
 ]
 
@@ -112,3 +112,17 @@ STORES = {
  "Zurich": [("Droguerie Pieren","Forchstrasse 143, 8132 Egg"),("Zum Grünen Hof","Seestrasse 2, 8330 Pfäffikon"),("Droguerie Schnellmann","Gotthardstrasse 37, 8800 Thalwil"),("Droguerie Roth","Dorfstrasse 84, 8706 Meilen"),("Droguerie Rusconi Star&Smile","Bauelenzelgstrasse 10, 8194 Hüntwangen"),("Centrum Drogerie AG","Kappenbühlweg 5, 8049 Zurich"),("BioHuus GmbH","Alte Landstrasse 92, 8702 Zollikon"),("Droguerie Süess","Zugerstrasse 58, 8820 Wädenswil"),("Drogerie Teufer AG","Turmstrasse 17, 8330 Pfäffikon")],
  "Bâle, Soleure, Lucerne, Thurgovie": [("Rosen Apotheke","Rudolfstrasse 4, 4054 Bâle"),("Breite-Apotheke AG","Zürcherstrasse 97, 4052 Bâle"),("Natürlich Berger","Hauptstrasse 49, 4450 Sissach"),("Droguerie Nagel","Hauptgasse 9, 4500 Soleure"),("Hildegard Drogerie","Marktplatz 14, 2540 Granges"),("Naturdrogerie Frey","Luzernerstrasse 26, 6010 Kriens"),("Drogerie-Parfümerie Fischer","Hauptstrasse 79, 8274 Tägerwilen")],
 }
+
+# Partenaires de vente en ligne (page Points de vente) : ajouter un bloc par partenaire
+ONLINE = [
+  {"name": "Colisgo", "shop": "https://colisgo.cerfalunettes.fr/producteur/vk-swiss/",
+   "text": "Commandez vos gélules VK Swiss chez notre partenaire Colisgo, le marché en ligne des producteurs du Jura.",
+   "products": {
+     "ashwagandha": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-ashwagandha-ghee-suisse/",
+     "shilajit": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-shilajit-ghee-suisse/",
+     "bacopa": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-bacopa-ghee-suisse/",
+     "shatavari": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-shatavari-ghee-suisse/",
+     "tribulus": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-tribulus-ghee-suisse/",
+     "curcuma": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-curcuma-piperine-ghee-suisse/",
+   }},
+]

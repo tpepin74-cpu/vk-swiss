@@ -390,3 +390,13 @@ h1,h2,h3{margin:0}
 .film__tr{max-width:860px;margin:28px auto 0;color:#bdbdbd;font-size:14px}
 .film__tr summary{cursor:pointer;letter-spacing:.16em;text-transform:uppercase;font-size:12px;text-align:center}
 @media (max-width:860px){.film__frame{margin:0 calc(var(--pad)*-1)}.film__play{padding:0 18px 0 10px;font-size:11px}.film__cta .btn{flex:1 1 100%}}
+
+/* Acheter en ligne (Points de vente) */
+.shop{margin-bottom:clamp(72px,9vw,120px);scroll-margin-top:150px}
+#pharmacies{scroll-margin-top:150px}
+.shop__all{margin-top:40px}
+@media (min-width:861px){.grid--shop{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.grid--shop{grid-template-columns:repeat(6,minmax(0,1fr))}.grid--shop .tile h3{font-size:22px}}
+.hero h1 span{white-space:nowrap}
+.film__play{white-space:nowrap}.film__play span{flex:0 0 40px}
+@media (max-width:860px){.hero h1 br{display:none}.hero h1 span{display:block}.film__play{letter-spacing:.12em}}

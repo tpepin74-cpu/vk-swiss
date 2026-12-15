@@ -34,7 +34,7 @@ for p in PRODUCTS:
     add(f"{s}-usage", base + " " + ASPECTS["usage"], f"Utilisation {n}",
         f"<strong>Comment prendre {n} ?</strong><br>1 gélule par jour, avec un verre d'eau. Moment conseillé : {p['moment'].lower()} Un pot de 30 gélules = 1 mois. Ne pas dépasser la dose journalière indiquée.", buy, f"Utilisation {n}", s, "usage")
     add(f"{s}-prix", base + " " + ASPECTS["prix"], f"Prix {n}",
-        f"<strong>{n}</strong> est disponible en pharmacie et en droguerie (pot de 30 gélules). Ce site ne vend pas en ligne : indiquez-moi votre ville ou votre NPA pour trouver le point de vente le plus proche.", [["Trouver un point de vente", "points-de-vente.html"]], f"Point de vente ({n})", s, "prix")
+        f"<strong>{n}</strong> est disponible en pharmacie et en droguerie (pot de 30 gélules). Vous pouvez aussi l'acheter en ligne chez notre partenaire Colisgo. Indiquez-moi votre ville ou votre NPA pour trouver le point de vente le plus proche.", [["Trouver un point de vente", "points-de-vente.html#pharmacies"], ["Acheter en ligne", "points-de-vente.html#acheter-en-ligne"]], f"Point de vente ({n})", s, "prix")
 
 # --- Questions par besoin : aucune recommandation liée à un effet sur la santé ---
 add("besoin", "energie fatigue vitalite tonus forme epuise sport endurance effort concentration memoire examen etude clarte mental focus stress calme serenite anxiete detente sommeil dormir nerveux zen equilibre relaxation femme feminin cycle regles menopause hormone homme masculin libido virilite musculation muscle testosterone performance digestion articulation inflammation immunite defense besoin", "Votre besoin",
@@ -59,8 +59,8 @@ add("suisse", "suisse fabrique fabrication origine qualite provenance swiss made
     f"Les compléments VK Swiss sont fabriqués en Suisse. Le ghee est produit en Suisse à partir de lait suisse ; les plantes viennent de leurs régions d'origine (Inde, Asie). Distribution : {SITE['distrib']}.",
     [["Découvrir la Maison", "maison.html"]], "Question origine")
 add("achat", "acheter commander commande paiement payer twint carte livraison livrer expedition abonnement panier boutique en ligne retour", "Où acheter",
-    "Ce site présente la Maison et ses produits : il ne vend pas en ligne. VK Swiss est disponible dans plus de 120 pharmacies et drogueries en Suisse. Indiquez-moi votre ville ou votre NPA pour trouver la plus proche, ou demandez à votre pharmacie de le commander.",
-    [["Trouver un point de vente", "points-de-vente.html"]], "Où acheter")
+    "VK Swiss s'achète en ligne chez notre partenaire Colisgo, et dans plus de 120 pharmacies et drogueries en Suisse. Indiquez-moi votre ville ou votre NPA pour trouver la plus proche, ou demandez à votre pharmacie de le commander.",
+    [["Acheter en ligne", "points-de-vente.html#acheter-en-ligne"], ["Trouver un point de vente", "points-de-vente.html#pharmacies"]], "Où acheter")
 add("etranger", "etranger france monaco italie luxembourg belgique international europe livrez", "International",
     "VK Swiss est disponible en pharmacie en France, à Monaco, en Italie, au Luxembourg et en Belgique. Pour toute question, contactez-nous.",
     [["Points de vente", "points-de-vente.html#international"]], "Livraison à l'étranger")

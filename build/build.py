@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Générateur statique du site VK Swiss (maquette HTML avant reconstruction WordPress/Elementor Pro)."""
 import json, os, html
-from data import SITE, PRODUCTS, FAQ, STORES
+from data import SITE, PRODUCTS, FAQ, STORES, ONLINE
 import kb
 
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -185,7 +185,7 @@ SERVICES = f'''<div class="services">
 # ---------------- Accueil ----------------
 def page_home():
     ld = [ORG, {"@context":"https://schema.org","@type":"WebSite","name":"VK Swiss","url":U,"inLanguage":"fr-CH"},
-          {"@context":"https://schema.org","@type":"VideoObject","name":"VK Swiss — L'or des Alpes, la sagesse de l'ayurvéda","description":"Film de marque VK Swiss : le ghee issu de lait suisse et six plantes ayurvédiques, une gélule par jour, fabriqué en Suisse.","thumbnailUrl":U+"/assets/img/pub-poster.jpg","contentUrl":U+"/assets/video/pub.mp4","uploadDate":"2026-11-24","duration":"PT55S","inLanguage":"fr-CH","transcript":"Au cœur des Alpes suisses, le lait des alpages donne naissance à un or pur : le ghee. Depuis des millénaires, l'ayurvéda l'associe aux plantes les plus précieuses. VK Swiss réunit ces deux mondes, en six formules d'exception. Une seule gélule par jour. Fabriquée en Suisse."},
+          {"@context":"https://schema.org","@type":"VideoObject","name":"VK Swiss — La pureté des Alpes, la sagesse de l'ayurvéda","description":"Film de marque VK Swiss : Mathilde, le ghee issu de lait suisse et six plantes de la tradition ayurvédique.","thumbnailUrl":U+"/assets/img/film-mathilde-poster.jpg","contentUrl":U+"/assets/video/film-mathilde.mp4","uploadDate":"2026-12-15","duration":"PT52S","inLanguage":"fr-CH"},
           {"@context":"https://schema.org","@type":"ItemList","name":"Collection VK Swiss","itemListElement":[{"@type":"ListItem","position":i+1,"url":U+"/"+p["url"],"name":p["full"]} for i,p in enumerate(PRODUCTS)]}]
     tiles = "".join(tile(p,0) for p in PRODUCTS)
     marquee = "<span>Ghee issu de lait suisse</span><span>Plantes de tradition ayurvédique</span><span>Une gélule par jour</span><span>Fabriqué en Suisse</span><span>Plus de 120 pharmacies</span>"
@@ -196,7 +196,7 @@ def page_home():
     s += f'''<main id="main">
 <section class="hero" aria-label="VK Swiss">
  <video autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true"><source src="assets/video/hero-720.mp4" type="video/mp4" media="(max-width: 860px)"><source src="assets/video/hero.mp4" type="video/mp4"></video>
- <div class="hero__in"><p class="eyebrow">Maison suisse · Ayurvéda</p><h1 class="h1">L'or des Alpes,<br>la sagesse de l'ayurvéda.</h1><p>Six plantes de la tradition ayurvédique, unies au ghee issu de lait suisse. Une gélule par jour.</p>
+ <div class="hero__in"><p class="eyebrow">Maison suisse · Ayurvéda</p><h1 class="h1">V comme Veda, <span>le savoir.</span><br>K comme Kanaka, <span>l'or.</span></h1><p>Deux mots sanskrits, une Maison suisse : le savoir de l'ayurvéda et l'or du ghee, réunis dans une gélule par jour.</p>
  <div class="hero__cta"><a class="btn btn--light" href="boutique.html">Découvrir la collection</a><button class="btn btn--light" type="button" data-ast-open aria-controls="ast" style="border-color:transparent;text-decoration:underline;text-underline-offset:6px">Trouver ma formule</button></div></div>
  <button class="ico hero__pause" type="button" aria-label="Mettre la vidéo en pause">{ICONS['pause']}</button>
 </section>
@@ -214,30 +214,45 @@ def page_home():
  <a class="link" href="maison.html#ghee">De l'alpage à la gélule</a></div>
 </div></section>
 <section class="sec sec--ink film" id="film" aria-labelledby="film-t"><div class="wrap">
- <div class="sec__head rv"><p class="eyebrow">Le film</p><h2 class="h2" id="film-t">L'or des Alpes, la sagesse de l'ayurvéda.</h2><p class="lead" style="color:#d7d7d7">Une minute pour découvrir la Maison VK Swiss, son ghee suisse et ses six formules.</p></div>
+ <div class="sec__head rv"><p class="eyebrow">Le film</p><h2 class="h2" id="film-t">La pureté des Alpes, la sagesse de l'ayurvéda.</h2><p class="lead" style="color:#d7d7d7">Une minute pour découvrir la Maison VK Swiss, son ghee suisse et ses six formules.</p></div>
  <div class="film__frame rv">
-  <video id="pub" preload="none" playsinline controls poster="assets/img/pub-poster.jpg" aria-describedby="film-transcript">
-   <source src="assets/video/pub-720.mp4" type="video/mp4" media="(max-width: 860px)"><source src="assets/video/pub.mp4" type="video/mp4">
+  <video id="pub" preload="none" playsinline controls poster="assets/img/film-mathilde-poster.jpg" aria-describedby="film-transcript">
+   <source src="assets/video/film-mathilde-mobile.mp4" type="video/mp4" media="(max-width: 860px)"><source src="assets/video/film-mathilde.mp4" type="video/mp4">
   </video>
   <script type="text/vtt" id="pub-vtt">
 WEBVTT
 
-00:00:04.500 --> 00:00:11.200
-Au cœur des Alpes suisses, le lait des alpages donne naissance à un or pur : le ghee.
+00:00:00.600 --> 00:00:03.200
+Vous ne connaissez pas Mathilde…
 
-00:00:13.500 --> 00:00:22.300
-Depuis des millénaires, l'ayurvéda l'associe aux plantes les plus précieuses. Ashwagandha. Curcuma. Shilajit.
+00:00:03.400 --> 00:00:08.400
+Mais comme elle, vous cherchez équilibre et vitalité au quotidien.
 
-00:00:27.500 --> 00:00:35.600
-VK Swiss réunit ces deux mondes, en six formules d'exception. Une seule gélule par jour. Fabriquée en Suisse.
+00:00:11.750 --> 00:00:15.200
+Et si la solution venait de l'ayurvéda… et du ghee ?
 
-00:00:42.500 --> 00:00:53.700
-Commencez votre rituel dès aujourd'hui, en pharmacie ou sur vk-swiss.ch. VK Swiss. L'or des Alpes, la sagesse de l'ayurvéda.
+00:00:15.400 --> 00:00:20.550
+Sacré en Inde depuis des millénaires, ce beurre clarifié sans lactose ni caséine
+
+00:00:20.650 --> 00:00:23.800
+est au cœur d'une première mondiale signée VK Swiss :
+
+00:00:23.900 --> 00:00:27.350
+un ghee élaboré à partir du meilleur lait de nos alpages,
+
+00:00:27.450 --> 00:00:30.800
+celui de nos vaches nourries à l'herbe grasse et fleurie.
+
+00:00:30.900 --> 00:00:38.800
+Fusionné aux plantes ayurvédiques, ce ghee d'exception décuple leur absorption et révèle toute leur puissance.
+
+00:00:40.750 --> 00:00:46.000
+VK Swiss : la pureté des Alpes, la sagesse de l'ayurvéda.
   </script>
-  <button class="film__play" type="button" data-film-play aria-label="Lire le film VK Swiss avec le son"><span aria-hidden="true"></span>Regarder le film · 55 s</button>
+  <button class="film__play" type="button" data-film-play aria-label="Lire le film VK Swiss avec le son"><span aria-hidden="true"></span>Regarder le film · 52 s</button>
  </div>
  <div class="film__cta rv"><a class="btn btn--red" href="boutique.html">Découvrir la collection</a><button class="btn btn--light" type="button" data-ast-open aria-controls="ast">Trouver ma formule</button></div>
- <details class="film__tr" id="film-transcript"><summary>Transcription du film</summary><p>Au cœur des Alpes suisses, le lait des alpages donne naissance à un or pur : le ghee. Depuis des millénaires, l'ayurvéda l'associe aux plantes les plus précieuses. Ashwagandha. Curcuma. Shilajit. VK Swiss réunit ces deux mondes, en six formules d'exception. Une seule gélule par jour. Fabriquée en Suisse. Commencez votre rituel dès aujourd'hui, en pharmacie ou sur vk-swiss.ch. VK Swiss. L'or des Alpes, la sagesse de l'ayurvéda.</p></details>
+ <details class="film__tr" id="film-transcript"><summary>Transcription du film</summary><p>Vous ne connaissez pas Mathilde… Mais comme elle, vous cherchez équilibre et vitalité au quotidien. Et si la solution venait de l'ayurvéda… et du ghee ? Sacré en Inde depuis des millénaires, ce beurre clarifié sans lactose ni caséine est au cœur d'une première mondiale signée VK Swiss : un ghee élaboré à partir du meilleur lait de nos alpages, celui de nos vaches nourries à l'herbe grasse et fleurie. Fusionné aux plantes ayurvédiques, ce ghee d'exception décuple leur absorption et révèle toute leur puissance. VK Swiss : la pureté des Alpes, la sagesse de l'ayurvéda.</p></details>
 </div></section>
 <section class="sec"><div class="wrap"><p class="quote rv">« Nous n'avons rien inventé. Nous avons simplement réuni ce que la Suisse et l'ayurvéda font de mieux. »</p><p class="center eyebrow" style="margin-top:28px">La Maison VK Swiss</p></div></section>
 <section class="sec sec--stone"><div class="wrap">
@@ -367,13 +382,18 @@ def page_pdv():
         for name, addr in lst:
             q = html.escape("https://www.google.com/maps/search/?api=1&query=" + (name + ", " + addr).replace(" ", "+"))
             cards += f'<div class="store" data-store data-canton="{e(c)}"><h3>{e(name)}</h3><p>{e(addr)}</p><a href="{q}" target="_blank" rel="noopener">Itinéraire</a></div>'
+    online = "".join(f'''<section class="shop" id="acheter-en-ligne" aria-labelledby="shop-{i}"><div class="sec__head"><p class="eyebrow">Acheter en ligne</p><h2 class="h2" id="shop-{i}">Toute la gamme sur {e(o['name'])}.</h2><p class="lead">{e(o['text'])}</p></div>
+<div class="grid grid--shop">''' + "".join(f'''<article class="tile"><a class="tile__link" href="{o['products'][p['slug']]}" target="_blank" rel="noopener" aria-label="Acheter {e(p['name'])} sur {e(o['name'])} (nouvel onglet)"></a><div class="tile__img"><img src="{p['img']}" alt="VK Swiss {e(p['name'])} au ghee suisse, 30 gélules" loading="lazy" width="600" height="600"></div><h3>{p['name']}</h3><span class="btn btn--ghost tile__add" aria-hidden="true">Acheter</span></article>''' for p in PRODUCTS) + f'''</div>
+<p class="center shop__all"><a class="btn btn--red" href="{o['shop']}" target="_blank" rel="noopener">Voir la boutique {e(o['name'])}</a></p></section>''' for i,o in enumerate(ONLINE))
     ld = [ORG, crumbs_ld([("Accueil",""),("Points de vente","points-de-vente.html")]),
           {"@context":"https://schema.org","@type":"ItemList","name":"Pharmacies et drogueries VK Swiss en Suisse","numberOfItems":n,
            "itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Pharmacy","name":nm,"address":ad}} for i,(nm,ad) in enumerate([x for v in STORES.values() for x in v])]}]
     s = head("Points de vente VK Swiss | Pharmacies et drogueries en Suisse", f"Trouvez VK Swiss près de chez vous : {n} pharmacies et drogueries en Suisse (Jura, Genève, Vaud, Valais, Berne, Neuchâtel, Fribourg, Tessin, Zurich…) et en France, Monaco, Italie, Luxembourg, Belgique.", "points-de-vente.html", 0, ld)
     s += header(0, "pdv")
     s += f'''<main id="main"><section class="sec" style="padding-top:64px"><div class="wrap">
-<div class="sec__head"><p class="crumbs"><a href="index.html">Accueil</a> / Points de vente</p><h1 class="h1" style="font-size:clamp(40px,5vw,68px)">Points de vente</h1><p class="lead">{n} pharmacies et drogueries vous conseillent VK Swiss en Suisse.</p></div>
+<div class="sec__head"><p class="crumbs"><a href="index.html">Accueil</a> / Points de vente</p><h1 class="h1" style="font-size:clamp(40px,5vw,68px)">Points de vente</h1><p class="lead">{n} pharmacies et drogueries vous conseillent VK Swiss en Suisse. Vous pouvez aussi commander en ligne chez nos partenaires.</p></div>
+{online}
+<div class="sec__head" id="pharmacies"><p class="eyebrow">En pharmacie et droguerie</p><h2 class="h2">Trouvez VK Swiss près de chez vous.</h2></div>
 <div class="finder"><div class="finder__side"><label class="field" for="store-q">Ville, NPA ou nom<input id="store-q" type="search" placeholder="ex. Lausanne, 2900…" autocomplete="off"></label>
 <label class="field" for="store-canton">Canton<select id="store-canton"><option value="">Tous les cantons</option>{opts}</select></label>
 <p class="note">Votre pharmacie n'est pas dans la liste ? <a class="link" style="font-size:11px" href="contact.html?sujet=Demande%20revendeur#formulaire">Proposez-lui VK Swiss</a></p><a class="btn btn--red" href="tel:{SITE['tel_href']}">Appeler {SITE['tel']}</a></div>
@@ -481,7 +501,7 @@ def seo():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{U}/{x}</loc><lastmod>2026-11-24</lastmod></url>\n" for x in pages) + "</urlset>\n"
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n")
-    llm = f"# VK Swiss\n\n> Maison suisse de compléments alimentaires qui associe le ghee (beurre clarifié) produit en Suisse à partir de lait suisse à six plantes de la tradition ayurvédique. Gélules, 1 par jour, pots de 30. Fabriqué en Suisse, distribué par AXES Sàrl (Bassecourt, Jura). Pas de vente en ligne : disponible dans plus de 120 pharmacies et drogueries en Suisse.\n\n## Produits\n"
+    llm = f"# VK Swiss\n\n> Maison suisse de compléments alimentaires qui associe le ghee (beurre clarifié) produit en Suisse à partir de lait suisse à six plantes de la tradition ayurvédique. Gélules, 1 par jour, pots de 30. Fabriqué en Suisse, distribué par AXES Sàrl (Bassecourt, Jura). Disponible dans plus de 120 pharmacies et drogueries en Suisse, et en ligne chez notre partenaire Colisgo.\n\n## Produits\n"
     for p in PRODUCTS:
         llm += f"- [{p['full']}]({U}/{p['url']}): {p['short']} Plante : {p['latin']}, origine {p['origin']}.\n"
     llm += f"\n## Pages clés\n- [Guide Ayurvéda & ghee]({U}/ayurveda.html)\n- [La Maison et le ghee suisse]({U}/maison.html)\n- [Points de vente]({U}/points-de-vente.html)\n- [FAQ]({U}/faq.html)\n- [Contact]({U}/contact.html): {SITE['tel']}, {SITE['email']}\n"
