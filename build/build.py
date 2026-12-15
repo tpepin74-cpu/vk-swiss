@@ -179,8 +179,14 @@ def tile(p, depth, cls=""):
 <span class="tile__dot" style="background:{p['color']}"></span><h3>{p['name']}</h3><p>{e(p['tagline'])}</p><p class="tile__price" style="color:var(--grey)">30 gélules · 1 par jour</p>
 <a class="btn btn--ghost tile__add" href="{b}{p['url']}">Découvrir</a></article>'''
 
+def ver(rel):
+    import hashlib
+    return hashlib.md5(open(os.path.join(OUT, rel), "rb").read()).hexdigest()[:8]
+
 def write(path, s):
     full = os.path.join(OUT, path); os.makedirs(os.path.dirname(full), exist_ok=True)
+    if path.endswith(".html"):  # version des fichiers, contre l'ancien cache
+        s = re.sub(r'((?:href|src)="(?:\.\./)?)(assets/(?:css|js)/[\w-]+\.(?:css|js))"', lambda m: f'{m[1]}{m[2]}?v={ver(m[2])}"', s)
     open(full, "w", encoding="utf-8").write(s)
 
 SERVICES = f'''<div class="services">
@@ -585,7 +591,7 @@ def seo():
     write("assets/js/data.js", "window.VK=" + json.dumps(data, ensure_ascii=False) + ";\n")
 
 if __name__ == "__main__":
-    page_home(); page_shop()
+    seo(); page_home(); page_shop()
     for p in PRODUCTS: page_product(p)
     page_maison(); page_ayurveda(); page_pdv(); page_faq(); page_contact(); page_landing(); legal(); seo()
     print("ok", OUT)
