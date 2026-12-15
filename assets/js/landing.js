@@ -4,6 +4,8 @@
   document.querySelectorAll("[data-film-play]").forEach(function (b) { b.addEventListener("click", function () { v.muted = false; v.play(); }); });
   v.addEventListener("play", function () { fr.classList.add("is-playing"); });
   ["pause", "ended"].forEach(function (n) { v.addEventListener(n, function () { fr.classList.remove("is-playing"); }); });
+  var loop = document.getElementById("loop");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { loop.removeAttribute("autoplay"); loop.pause(); }
   if ("IntersectionObserver" in window) {
     var vis = new Map();
     var io = new IntersectionObserver(function (es) {

@@ -515,34 +515,46 @@ def legal():
 
 # ---------------- Page de vente (sans menu) ----------------
 LAND_FAQ = [
-  ("Où est-ce que je paie ma commande ?", "Sur Colisgo, notre partenaire, le marché en ligne des producteurs du Jura. Vous pouvez payer par TWINT, carte, Apple Pay ou Google Pay."),
-  ("Quand serai-je livré ?", "En 2 à 3 jours ouvrés, en Suisse. La livraison est offerte dès CHF 60 d'achat de produits VK Swiss. En dessous, les frais s'affichent avant le paiement."),
+  ("Pourquoi suis-je redirigé vers Colisgo ?", "Parce que VK Swiss vend en ligne chez ce partenaire. Colisgo est le marché en ligne des producteurs du Jura suisse : il fournit la boutique, le paiement sécurisé et le service client. Le bouton Commander ouvre directement la fiche de votre formule."),
+  ("Qui prépare et expédie ma commande ?", "VK Swiss. Sur Colisgo, chaque producteur prépare et expédie lui-même ses colis."),
+  ("Comment puis-je payer ?", "Par TWINT, carte, Apple Pay ou Google Pay, sur Colisgo."),
+  ("Quand serai-je livré ?", "En 2 à 3 jours ouvrés, partout en Suisse. La livraison est offerte dès CHF 60 d'achat de produits VK Swiss. En dessous, les frais s'affichent avant le paiement."),
   ("Combien de temps dure une boîte ?", "Un mois : 30 gélules, une par jour, avec un verre d'eau. Ne dépassez pas la dose journalière indiquée."),
   ("Y a-t-il des allergènes ?", "Oui : le ghee est une matière grasse laitière et l'enveloppe de la gélule est en gélatine de poisson. Les gélules ne conviennent pas aux personnes allergiques au lait ou au poisson, ni aux régimes végétaliens."),
   ("Qui ne doit pas en prendre ?", "Les formules sont réservées à l'adulte et déconseillées aux femmes enceintes ou allaitantes. Si vous suivez un traitement, demandez conseil à votre médecin ou à votre pharmacien avant toute prise."),
 ]
+COLISGO = '<span class="colisgo"><img src="assets/img/colisgo.svg" alt="" width="30" height="30"><span>colisgo</span></span>'
 def track(url, medium): return url + "?utm_source=vk-swiss&amp;utm_medium=" + medium
 
 def page_landing():
-    o = ONLINE[0]; low = min(o["prices"].values(), key=float)
-    cards = "".join(f'''<article class="lp-card"><div class="lp-card__img"><img src="{p['img']}" alt="Boîte VK Swiss {e(p['name'])} au ghee suisse, 30 gélules" loading="lazy" width="600" height="600"></div>
-<h3>{p['name']}</h3><p>{e(p['points'][0])}</p><p>{e(p['points'][-1])}</p><p class="lp-card__price">CHF {o['prices'][p['slug']]}</p>
-<a class="btn btn--red" href="{track(o['products'][p['slug']],'landing')}" target="_blank" rel="noopener" aria-label="Commander {e(p['name'])} sur Colisgo (nouvel onglet)">Commander</a></article>''' for p in PRODUCTS)
+    o = ONLINE[0]; low = min(o["prices"].values(), key=float); n = sum(len(v) for v in STORES.values())
+    day = lambda x: "%.2f" % (float(x) / 30)
+    cards = "".join(f'''<article class="lp-card"><div class="lp-card__plant"><img src="{p['ing']}" alt="{e(p['name'])}, la plante" loading="lazy" width="1200" height="1500"></div>
+<div class="lp-card__in"><img class="lp-card__pack" src="{p['img']}" alt="Boîte VK Swiss {e(p['name'])} au ghee suisse, 30 gélules" loading="lazy" width="1200" height="900">
+<h3>{p['name']}</h3><p>{e(p['tagline'])}</p><p class="lp-card__dose">{e(p['points'][0])}<br>{e(p['points'][-1])}</p></div>
+<div class="lp-card__buy"><p><strong>CHF {o['prices'][p['slug']]}</strong> soit CHF {day(o['prices'][p['slug']])} par jour</p><a class="btn btn--red" href="{track(o['products'][p['slug']],'landing')}" target="_blank" rel="noopener" aria-label="Commander {e(p['name'])} sur Colisgo (nouvel onglet)">Commander sur Colisgo</a></div></article>''' for p in PRODUCTS)
     faq = "".join(f'<details><summary>{e(q)}</summary><div class="acc__b">{e(a)}</div></details>' for q,a in LAND_FAQ)
     ld = [ORG, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in LAND_FAQ]}]
-    s = head("Commander VK Swiss en ligne | Six plantes ayurvédiques au ghee suisse", f"Ashwagandha, shilajit, bacopa, shatavari, tribulus, curcuma : 30 gélules au ghee suisse dès CHF {low}. Commande en ligne sur Colisgo, livraison en Suisse.", "commander.html", 0, ld, og_img="assets/img/film-mathilde-poster.jpg", extra='<link rel="preload" as="image" href="assets/img/film-mathilde-poster.jpg">\n')
+    s = head("Commander VK Swiss en ligne | Six plantes ayurvédiques au ghee suisse", f"Ashwagandha, shilajit, bacopa, shatavari, tribulus, curcuma : 30 gélules au ghee suisse dès CHF {low}. Commande en ligne sur Colisgo, notre partenaire, livraison en Suisse.", "commander.html", 0, ld, og_img="assets/img/film-mathilde-poster.jpg", extra='<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@800&text=colisg&display=swap" rel="stylesheet">\n')
     s += f'''<body class="lp">
 <a class="skip" href="#formules">Aller aux produits</a>
 <main id="main">
-<section class="lp-hero"><img class="lp-hero__bg" src="assets/img/film-mathilde-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
- <div class="lp-hero__in"><img class="lp-logo" src="assets/img/logo.png" alt="VK Swiss" width="70" height="67">
- <h1 class="h1">Six plantes ayurvédiques.<br>Un ghee suisse d'exception.</h1>
- <p>Une gélule par jour, pour faire entrer la tradition ayurvédique dans votre quotidien. Dès CHF {low} la boîte de 30 gélules.</p>
- <div class="lp-hero__cta"><a class="btn btn--red" href="#formules">Choisir ma formule</a><a class="link" href="#film" data-film-play>Voir le film</a></div></div>
+<section class="lp-hero">
+ <div class="lp-hero__txt"><img class="lp-logo" src="assets/img/logo.png" alt="VK Swiss" width="70" height="67">
+  <h1 class="h1"><span>Des millénaires d'ayurvéda.</span> <span>Une gélule suisse.</span></h1>
+  <p class="lp-hero__lead">Six plantes emblématiques unies au ghee, comme le veut la tradition. Fabriquées en Suisse, livrées chez vous en 2 à 3 jours ouvrés.</p>
+  <div class="lp-hero__cta"><a class="btn btn--red" href="#formules">Choisir ma formule</a><p>Dès CHF {day(low)} par jour<br>CHF {low} la boîte de 30 gélules</p></div>
+  <div class="lp-hero__by">{COLISGO}<p>Commande et paiement sécurisé sur Colisgo, notre partenaire jurassien.</p></div></div>
+ <div class="lp-hero__film"><video id="loop" muted loop playsinline autoplay preload="auto" poster="assets/img/landing-boucle.jpg" aria-hidden="true" tabindex="-1"><source src="assets/video/landing-boucle.mp4" type="video/mp4"></video><a class="btn lp-white" href="#film" data-film-play>Voir le film</a></div>
 </section>
-<section class="lp-facts" aria-label="L'essentiel"><div class="wrap"><p><strong>Fabriqué en Suisse</strong>au ghee issu de lait suisse</p><p><strong>Un mois par boîte</strong>30 gélules, une par jour</p><p><strong>Livré en 2 à 3 jours</strong>ouvrés, partout en Suisse</p><p><strong>Livraison offerte</strong>dès CHF 60 d'achat</p></div></section>
+<section class="lp-by" id="partenaire"><div class="wrap">
+ <div class="lp-by__l"><div class="lp-by__logos"><img src="assets/img/logo.png" alt="VK Swiss" width="70" height="67">{COLISGO}</div>
+  <h2 class="h2">Vous choisissez ici, vous commandez chez Colisgo, notre partenaire de confiance.</h2>
+  <p>Colisgo est le marché en ligne des producteurs du Jura suisse. Le bouton Commander vous amène directement sur la fiche de votre formule. VK Swiss prépare et expédie votre colis.</p></div>
+ <dl class="lp-by__r"><div><dt>Paiement sécurisé</dt><dd>TWINT, carte, Apple Pay ou Google Pay.</dd></div><div><dt>Producteurs vérifiés</dt><dd>Colisgo contrôle chaque producteur avant sa première vente.</dd></div><div><dt>Service client en français</dt><dd>Une équipe basée dans le Jura.</dd></div><div><dt>Livraison offerte dès CHF 60</dt><dd>En 2 à 3 jours ouvrés, partout en Suisse.</dd></div></dl>
+</div></section>
 <section class="sec" id="formules"><div class="wrap">
- <div class="sec__head"><h2 class="h2">Choisissez votre formule.</h2><p class="lead">Six plantes, un même ghee suisse. Commandez chez notre partenaire Colisgo et payez par TWINT, carte, Apple Pay ou Google Pay.</p></div>
+ <div class="sec__head"><h2 class="h2">Quelle plante pour votre rituel ?</h2><p class="lead">Chaque boîte contient 30 gélules, soit un mois. Prenez deux formules différentes : la livraison est offerte.</p></div>
  <div class="lp-grid">{cards}</div>
 </div></section>
 <section class="sec sec--ink film" id="film"><div class="wrap">
@@ -552,22 +564,17 @@ def page_landing():
  <div class="film__cta"><a class="btn btn--red" href="#formules">Choisir ma formule</a></div>
  <details class="film__tr"><summary>Transcription du film</summary><p>Vous ne connaissez pas Mathilde… Mais comme elle, vous cherchez équilibre et vitalité au quotidien. Et si la solution venait de l'ayurvéda… et du ghee ? Sacré en Inde depuis des millénaires, ce beurre clarifié sans lactose ni caséine est au cœur d'une première mondiale signée VK Swiss : un ghee élaboré à partir du meilleur lait de nos alpages, celui de nos vaches nourries à l'herbe grasse et fleurie. Fusionné aux plantes ayurvédiques, ce ghee d'exception décuple leur absorption et révèle toute leur puissance. VK Swiss : la pureté des Alpes, la sagesse de l'ayurvéda.</p></details>
 </div></section>
-<section class="sec"><div class="wrap split">
- <div class="split__media"><img src="assets/img/ghee.jpg" alt="Goutte de ghee doré tombant d'une cuillère dans un bol de porcelaine" loading="lazy" width="1024" height="1280"></div>
- <div class="split__body"><h2 class="h2">Pourquoi une plante et du ghee ?</h2><p>Dans la tradition ayurvédique, la plante va rarement seule : on l'accompagne d'une matière grasse noble, le ghee, un beurre clarifié lentement.</p><p>VK Swiss reprend ce geste venu d'Inde avec un ghee produit en Suisse, à partir de lait suisse, et réunit les deux dans une seule gélule.</p><p><a class="btn btn--red" href="#formules">Voir les six formules</a></p></div>
-</div></section>
-<section class="sec sec--stone"><div class="wrap">
- <div class="sec__head"><h2 class="h2">Commander en trois étapes.</h2></div>
- <div class="steps"><div class="step"><h3 class="h3">Choisissez votre plante</h3><p>Le bouton Commander ouvre sa fiche sur Colisgo.</p></div><div class="step"><h3 class="h3">Payez comme vous voulez</h3><p>TWINT, carte, Apple Pay ou Google Pay.</p></div><div class="step"><h3 class="h3">Recevez votre boîte</h3><p>En 2 à 3 jours ouvrés, partout en Suisse.</p></div></div>
-</div></section>
+<section class="lp-split"><img src="assets/img/ghee.jpg" alt="Goutte de ghee doré tombant d'une cuillère dans un bol de porcelaine" loading="lazy" width="1200" height="1500"><div><h2 class="h2">Une plante seule, ce n'est que la moitié du geste.</h2><p>En Inde, l'ayurvéda accompagne la plante d'une matière grasse noble : le ghee, un beurre clarifié lentement jusqu'à devenir doré et limpide.</p><p>VK Swiss réunit les deux dans la même gélule, avec un ghee produit en Suisse à partir de lait suisse. Jusqu'à 510 mg par gélule.</p></div></section>
+<section class="lp-split lp-split--rev"><img src="assets/img/rituel.jpg" alt="Main tenant une gélule dorée au-dessus d'un verre d'eau" loading="lazy" width="1200" height="1200"><div><h2 class="h2">Une gélule, un verre d'eau. Votre rituel est fait.</h2><p>Rien à doser, rien à mélanger, rien à faire fondre. Une gélule par jour, à la même heure, pendant un mois.</p><p><a class="btn btn--red" href="#formules">Choisir ma formule</a></p></div></section>
+<section class="lp-proof"><img src="assets/img/hero-alpes.jpg" alt="" loading="lazy" width="1920" height="1080"><div class="wrap"><h2 class="h1">Déjà en rayon dans {n} pharmacies et drogueries suisses.</h2><p>En ligne, vous retrouvez la même gamme, livrée chez vous.</p></div></section>
 <section class="sec"><div class="wrap" style="max-width:860px">
- <div class="sec__head"><h2 class="h2">Avant de commander.</h2></div>
+ <div class="sec__head"><h2 class="h2">Vos questions avant de commander.</h2></div>
  <div class="acc">{faq}</div>
 </div></section>
-<section class="sec sec--ink lp-end"><div class="wrap"><h2 class="h2">Votre rituel commence par une gélule.</h2><p>Dès CHF {low} la boîte de 30 gélules. Livraison offerte dès CHF 60.</p><a class="btn btn--red" href="#formules">Choisir ma formule</a><p>Une question ? <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a></p></div></section>
+<section class="lp-end"><img src="assets/img/film-mathilde-poster.jpg" alt="" loading="lazy" width="1280" height="720"><div class="wrap"><h2 class="h1">Commencez votre rituel.</h2><p>Dès CHF {low} la boîte de 30 gélules, livrée partout en Suisse.</p><a class="btn btn--red" href="#formules">Choisir ma formule</a><p class="lp-end__tel">Une question ? <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a></p></div></section>
 </main>
 <footer class="lp-ftr"><div class="wrap"><p>Compléments alimentaires. Ils ne remplacent pas une alimentation variée et équilibrée ni un mode de vie sain. Ne pas dépasser la dose journalière indiquée. Tenir hors de portée des jeunes enfants. Prix en CHF, TVA incluse, sous réserve de modification sur Colisgo.</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · © 2026 VK Swiss</p></div></footer>
-<div class="lp-bar" aria-hidden="true" inert><span>Dès CHF {low}</span><a class="btn btn--red" href="#formules">Choisir ma formule</a></div>
+<div class="lp-bar" aria-hidden="true" inert><span>Dès CHF {day(low)}<br>par jour</span><a class="btn btn--red" href="#formules">Choisir ma formule</a></div>
 <script src="assets/js/landing.js" defer></script>
 </body></html>'''
     write("commander.html", s)
