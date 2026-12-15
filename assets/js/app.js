@@ -136,6 +136,53 @@
     pb && pb.addEventListener("click", function () { if (v.paused) { v.play(); pb.setAttribute("aria-label", "Mettre la vidéo en pause"); } else { v.pause(); pb.setAttribute("aria-label", "Lire la vidéo"); } });
   }
 
+  /* ---------- Point de vente le plus proche ---------- */
+  var near = $("[data-near]"), box = $(".stores");
+  if (near && box) {
+    var nearMsg = $("[data-near-msg]");
+    var locate = function () {
+      if (!navigator.geolocation) { nearMsg.textContent = "Votre navigateur ne donne pas la position. Indiquez votre ville ou votre NPA."; return; }
+      nearMsg.textContent = "Recherche en cours…";
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var R = Math.PI / 180, la = pos.coords.latitude * R, lo = pos.coords.longitude * R;
+        var list = $$("[data-store]").map(function (s) {
+          var a = s.getAttribute("data-lat"), b = s.getAttribute("data-lon"), d = Infinity;
+          if (a) { a = a * R; b = b * R; d = 2 * 6371 * Math.asin(Math.sqrt(Math.pow(Math.sin((a - la) / 2), 2) + Math.cos(a) * Math.cos(la) * Math.pow(Math.sin((b - lo) / 2), 2))); }
+          return { s: s, d: d };
+        }).sort(function (x, y) { return x.d - y.d; });
+        $$("[data-canton-title]").forEach(function (t) { t.remove(); });
+        sq.value = ""; sc.value = "";
+        list.forEach(function (x) {
+          x.s.hidden = false; box.appendChild(x.s);
+          if (x.d === Infinity) return;
+          var k = $(".store__km", x.s); if (!k) { k = document.createElement("p"); k.className = "store__km"; x.s.insertBefore(k, $("a", x.s)); }
+          k.textContent = x.d < 1 ? "À moins de 1 km environ" : "À " + Math.round(x.d) + " km environ";
+        });
+        nearMsg.textContent = "Le plus proche : " + $("h3", list[0].s).textContent + ". La liste est triée par distance.";
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, function () { nearMsg.textContent = "Position non disponible. Indiquez votre ville ou votre NPA ci-dessous."; sq.focus(); }, { timeout: 10000, maximumAge: 600000 });
+    };
+    near.addEventListener("click", locate);
+    if (/[?&]proche=1/.test(location.search)) locate();
+  }
+
+  /* ---------- Pop-up film ---------- */
+  var pop = $("#pop"), force = /[?&]popup=1/.test(location.search);
+  if (pop && pop.showModal && (force || !/points-de-vente|mentions-legales|confidentialite|contact/.test(location.pathname))) {
+    var seen = 0; try { seen = +localStorage.getItem("vk_pop") || 0; } catch (e) {}
+    var pv = $("video", pop);
+    var openPop = function () {
+      if (pop.open) return;
+      if (document.querySelector(".ast.is-open") || $(".film__frame.is-playing")) { setTimeout(openPop, 15000); return; }
+      try { localStorage.setItem("vk_pop", Date.now()); } catch (e) {}
+      pop.showModal();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !(navigator.connection && navigator.connection.saveData)) { var pr = pv.play(); pr && pr.catch(function () {}); }
+    };
+    if (force || Date.now() - seen > 7 * 864e5) setTimeout(openPop, force ? 300 : 6000);
+    pop.addEventListener("click", function (ev) { if (ev.target === pop || ev.target.closest("[data-pop-close], .pop__cta a")) pop.close(); });
+    pop.addEventListener("close", function () { pv.pause(); });
+  }
+
   /* ---------- Film publicitaire ---------- */
   var pub = $("#pub");
   var vtt = $("#pub-vtt");

@@ -115,7 +115,9 @@ STORES = {
 
 # Partenaires de vente en ligne (page Points de vente) : ajouter un bloc par partenaire
 ONLINE = [
-  {"name": "Colisgo", "shop": "https://colisgo.cerfalunettes.fr/producteur/vk-swiss/",
+  {"name": "Colisgo",
+   "prices": {"ashwagandha": "29.90", "shilajit": "36.90", "bacopa": "32.50", "shatavari": "34.00", "tribulus": "34.00", "curcuma": "31.50"},  # relevés le 15.12.2026
+   "shop": "https://colisgo.cerfalunettes.fr/producteur/vk-swiss/",
    "text": "Commandez vos gélules VK Swiss chez notre partenaire Colisgo, le marché en ligne des producteurs du Jura.",
    "products": {
      "ashwagandha": "https://colisgo.cerfalunettes.fr/produit/vk-swiss-ashwagandha-ghee-suisse/",

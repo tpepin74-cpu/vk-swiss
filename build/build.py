@@ -2,7 +2,8 @@
 """Générateur statique du site VK Swiss (maquette HTML avant reconstruction WordPress/Elementor Pro)."""
 import json, os, html
 from data import SITE, PRODUCTS, FAQ, STORES, ONLINE
-import kb
+import kb, re
+from geo import NPA
 
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 U = SITE["url"]
@@ -141,7 +142,7 @@ def footer(depth):
    <div><a class="logo" href="{b}index.html" style="align-items:flex-start"><img src="{b}assets/img/logo.png" alt="VK Swiss" width="64" height="61" style="filter:invert(1);height:61px" loading="lazy"></a><p style="margin-top:20px;max-width:300px">La première maison à unir le ghee des Alpes suisses aux plantes de l'ayurvéda.</p><p>Distribution : {SITE['distrib']}</p><p><a href="tel:{SITE['tel_href']}">{SITE['tel']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a></p></div>
    <div><h4>La collection</h4><ul>{prods}</ul></div>
    <div><h4>La Maison</h4><ul><li><a href="{b}maison.html">Notre histoire</a></li><li><a href="{b}maison.html#ghee">Le ghee suisse</a></li><li><a href="{b}ayurveda.html">Ayurvéda & ghee</a></li><li><a href="{b}points-de-vente.html">Points de vente</a></li><li><a href="{b}contact.html?sujet=Demande%20revendeur#formulaire">Devenir revendeur</a></li></ul></div>
-   <div><h4>Services</h4><ul><li><a href="{b}faq.html">Questions fréquentes</a></li><li><a href="{b}contact.html">Contact</a></li><li><a href="https://www.instagram.com/vk___swiss/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@vkswiss" rel="noopener">TikTok</a></li></ul></div>
+   <div><h4>Services</h4><ul><li><a href="{b}commander.html">Commander en ligne</a></li><li><a href="{b}faq.html">Questions fréquentes</a></li><li><a href="{b}contact.html">Contact</a></li><li><a href="https://www.instagram.com/vk___swiss/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@vkswiss" rel="noopener">TikTok</a></li></ul></div>
   </div>
   <div class="ftr__legal"><p>Compléments alimentaires. Ils ne remplacent pas une alimentation variée et équilibrée ni un mode de vie sain. Ne pas dépasser la dose journalière indiquée. Tenir hors de portée des jeunes enfants.</p><p><a href="{b}mentions-legales.html">Mentions légales</a> · <a href="{b}confidentialite.html">Confidentialité (nLPD)</a> · © 2026 VK Swiss</p></div>
  </div>
@@ -153,6 +154,12 @@ def footer(depth):
  <div class="ast__cta"><a class="btn btn--ghost" href="tel:{SITE['tel_href']}">{ICONS['phone'].replace('<svg','<svg width="16" height="16" style="stroke:currentColor;fill:none"')} Appeler</a><a class="btn btn--red" data-ast-mail href="{b}contact.html#formulaire">Écrire</a></div>
 </section>
 <button class="ast-fab" type="button" data-ast-open aria-controls="ast" aria-expanded="false"><i aria-hidden="true"></i>Un conseil&nbsp;?</button>
+<dialog class="pop" id="pop" aria-labelledby="pop-t">
+ <div class="pop__top"><button class="ico" type="button" data-pop-close aria-label="Fermer">{ICONS['close']}</button></div>
+ <video preload="none" playsinline muted controls poster="{b}assets/img/film-mathilde-poster.jpg" aria-label="Film VK Swiss"><source src="{b}assets/video/film-mathilde-mobile.mp4" type="video/mp4"><track kind="captions" srclang="fr" label="Français" src="{b}assets/video/film-mathilde.vtt" default></video>
+ <div class="pop__body"><h2 class="h2" id="pop-t" tabindex="-1" autofocus>Six plantes ayurvédiques, un ghee suisse.</h2><p>Faites-vous livrer par notre partenaire Colisgo, ou passez en pharmacie.</p>
+ <div class="pop__cta"><a class="btn btn--red" href="{ONLINE[0]['shop']}?utm_source=vk-swiss&amp;utm_medium=popup" target="_blank" rel="noopener">Commander en ligne</a><a class="btn btn--ghost" href="{b}points-de-vente.html?proche=1#pharmacies">Point de vente le plus proche</a></div></div>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="{b}assets/js/data.js"></script>
 <script src="{b}assets/js/app.js" defer></script>
@@ -373,6 +380,10 @@ def page_ayurveda():
     write("ayurveda.html", s)
 
 # ---------------- Points de vente ----------------
+def geo(addr):
+    z = [x for x in re.findall(r"\b[1-9]\d{3}\b", addr) if x in NPA]
+    return f' data-lat="{NPA[z[-1]][0]}" data-lon="{NPA[z[-1]][1]}"' if z else ""
+
 def page_pdv():
     n = sum(len(v) for v in STORES.values())
     opts = "".join(f'<option value="{e(c)}">{e(c)} ({len(v)})</option>' for c,v in STORES.items())
@@ -381,7 +392,7 @@ def page_pdv():
         cards += f'<p class="canton" data-canton-title="{e(c)}">{e(c)}</p>'
         for name, addr in lst:
             q = html.escape("https://www.google.com/maps/search/?api=1&query=" + (name + ", " + addr).replace(" ", "+"))
-            cards += f'<div class="store" data-store data-canton="{e(c)}"><h3>{e(name)}</h3><p>{e(addr)}</p><a href="{q}" target="_blank" rel="noopener">Itinéraire</a></div>'
+            cards += f'<div class="store" data-store data-canton="{e(c)}"{geo(addr)}><h3>{e(name)}</h3><p>{e(addr)}</p><a href="{q}" target="_blank" rel="noopener">Itinéraire</a></div>'
     online = "".join(f'''<section class="shop" id="acheter-en-ligne" aria-labelledby="shop-{i}"><div class="sec__head"><p class="eyebrow">Acheter en ligne</p><h2 class="h2" id="shop-{i}">Toute la gamme sur {e(o['name'])}.</h2><p class="lead">{e(o['text'])}</p></div>
 <div class="grid grid--shop">''' + "".join(f'''<article class="tile"><a class="tile__link" href="{o['products'][p['slug']]}" target="_blank" rel="noopener" aria-label="Acheter {e(p['name'])} sur {e(o['name'])} (nouvel onglet)"></a><div class="tile__img"><img src="{p['img']}" alt="VK Swiss {e(p['name'])} au ghee suisse, 30 gélules" loading="lazy" width="600" height="600"></div><h3>{p['name']}</h3><span class="btn btn--ghost tile__add" aria-hidden="true">Acheter</span></article>''' for p in PRODUCTS) + f'''</div>
 <p class="center shop__all"><a class="btn btn--red" href="{o['shop']}" target="_blank" rel="noopener">Voir la boutique {e(o['name'])}</a></p></section>''' for i,o in enumerate(ONLINE))
@@ -394,7 +405,7 @@ def page_pdv():
 <div class="sec__head"><p class="crumbs"><a href="index.html">Accueil</a> / Points de vente</p><h1 class="h1" style="font-size:clamp(40px,5vw,68px)">Points de vente</h1><p class="lead">{n} pharmacies et drogueries vous conseillent VK Swiss en Suisse. Vous pouvez aussi commander en ligne chez nos partenaires.</p></div>
 {online}
 <div class="sec__head" id="pharmacies"><p class="eyebrow">En pharmacie et droguerie</p><h2 class="h2">Trouvez VK Swiss près de chez vous.</h2></div>
-<div class="finder"><div class="finder__side"><label class="field" for="store-q">Ville, NPA ou nom<input id="store-q" type="search" placeholder="ex. Lausanne, 2900…" autocomplete="off"></label>
+<div class="finder"><div class="finder__side"><button class="btn btn--ghost" type="button" data-near>Le plus proche de moi</button><p class="note" data-near-msg role="status">Votre position sert uniquement au calcul, dans votre navigateur. Elle n'est pas enregistrée.</p><label class="field" for="store-q">Ville, NPA ou nom<input id="store-q" type="search" placeholder="ex. Lausanne, 2900…" autocomplete="off"></label>
 <label class="field" for="store-canton">Canton<select id="store-canton"><option value="">Tous les cantons</option>{opts}</select></label>
 <p class="note">Votre pharmacie n'est pas dans la liste ? <a class="link" style="font-size:11px" href="contact.html?sujet=Demande%20revendeur#formulaire">Proposez-lui VK Swiss</a></p><a class="btn btn--red" href="tel:{SITE['tel_href']}">Appeler {SITE['tel']}</a></div>
 <div class="stores">{cards}</div></div>
@@ -495,16 +506,76 @@ def legal():
     page_legal("confidentialite.html","Politique de confidentialité","Protection des données personnelles chez VK Swiss, conformément à la nLPD suisse.",
       "<p>VK Swiss traite vos données personnelles conformément à la loi fédérale sur la protection des données (nLPD) et, le cas échéant, au RGPD.</p><p>[À compléter : responsable du traitement, données collectées (commande, formulaire de contact, newsletter), finalités, prestataires (paiement, hébergement, envoi d'e-mails, statistiques), durées de conservation, droits d'accès et de rectification, contact.]</p>")
 
+
+# ---------------- Page de vente (sans menu) ----------------
+LAND_FAQ = [
+  ("Où est-ce que je paie ma commande ?", "Sur Colisgo, notre partenaire, le marché en ligne des producteurs du Jura. Vous pouvez payer par TWINT, carte, Apple Pay ou Google Pay."),
+  ("Quand serai-je livré ?", "En 2 à 3 jours ouvrés, en Suisse. La livraison est offerte dès CHF 60 d'achat de produits VK Swiss. En dessous, les frais s'affichent avant le paiement."),
+  ("Combien de temps dure une boîte ?", "Un mois : 30 gélules, une par jour, avec un verre d'eau. Ne dépassez pas la dose journalière indiquée."),
+  ("Y a-t-il des allergènes ?", "Oui : le ghee est une matière grasse laitière et l'enveloppe de la gélule est en gélatine de poisson. Les gélules ne conviennent pas aux personnes allergiques au lait ou au poisson, ni aux régimes végétaliens."),
+  ("Qui ne doit pas en prendre ?", "Les formules sont réservées à l'adulte et déconseillées aux femmes enceintes ou allaitantes. Si vous suivez un traitement, demandez conseil à votre médecin ou à votre pharmacien avant toute prise."),
+]
+def track(url, medium): return url + "?utm_source=vk-swiss&amp;utm_medium=" + medium
+
+def page_landing():
+    o = ONLINE[0]; low = min(o["prices"].values(), key=float)
+    cards = "".join(f'''<article class="lp-card"><div class="lp-card__img"><img src="{p['img']}" alt="Boîte VK Swiss {e(p['name'])} au ghee suisse, 30 gélules" loading="lazy" width="600" height="600"></div>
+<h3>{p['name']}</h3><p>{e(p['points'][0])}</p><p>{e(p['points'][-1])}</p><p class="lp-card__price">CHF {o['prices'][p['slug']]}</p>
+<a class="btn btn--red" href="{track(o['products'][p['slug']],'landing')}" target="_blank" rel="noopener" aria-label="Commander {e(p['name'])} sur Colisgo (nouvel onglet)">Commander</a></article>''' for p in PRODUCTS)
+    faq = "".join(f'<details><summary>{e(q)}</summary><div class="acc__b">{e(a)}</div></details>' for q,a in LAND_FAQ)
+    ld = [ORG, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in LAND_FAQ]}]
+    s = head("Commander VK Swiss en ligne | Six plantes ayurvédiques au ghee suisse", f"Ashwagandha, shilajit, bacopa, shatavari, tribulus, curcuma : 30 gélules au ghee suisse dès CHF {low}. Commande en ligne sur Colisgo, livraison en Suisse.", "commander.html", 0, ld, og_img="assets/img/film-mathilde-poster.jpg", extra='<link rel="preload" as="image" href="assets/img/film-mathilde-poster.jpg">\n')
+    s += f'''<body class="lp">
+<a class="skip" href="#formules">Aller aux produits</a>
+<main id="main">
+<section class="lp-hero"><img class="lp-hero__bg" src="assets/img/film-mathilde-poster.jpg" alt="" width="1280" height="720" fetchpriority="high">
+ <div class="lp-hero__in"><img class="lp-logo" src="assets/img/logo.png" alt="VK Swiss" width="70" height="67">
+ <h1 class="h1">Six plantes ayurvédiques.<br>Un ghee suisse d'exception.</h1>
+ <p>Une gélule par jour, pour faire entrer la tradition ayurvédique dans votre quotidien. Dès CHF {low} la boîte de 30 gélules.</p>
+ <div class="lp-hero__cta"><a class="btn btn--red" href="#formules">Choisir ma formule</a><a class="link" href="#film" data-film-play>Voir le film</a></div></div>
+</section>
+<section class="lp-facts" aria-label="L'essentiel"><div class="wrap"><p><strong>Fabriqué en Suisse</strong>au ghee issu de lait suisse</p><p><strong>Un mois par boîte</strong>30 gélules, une par jour</p><p><strong>Livré en 2 à 3 jours</strong>ouvrés, partout en Suisse</p><p><strong>Livraison offerte</strong>dès CHF 60 d'achat</p></div></section>
+<section class="sec" id="formules"><div class="wrap">
+ <div class="sec__head"><h2 class="h2">Choisissez votre formule.</h2><p class="lead">Six plantes, un même ghee suisse. Commandez chez notre partenaire Colisgo et payez par TWINT, carte, Apple Pay ou Google Pay.</p></div>
+ <div class="lp-grid">{cards}</div>
+</div></section>
+<section class="sec sec--ink film" id="film"><div class="wrap">
+ <div class="sec__head"><h2 class="h2">La pureté des Alpes, la sagesse de l'ayurvéda.</h2></div>
+ <div class="film__frame"><video id="pub" preload="none" playsinline controls poster="assets/img/film-mathilde-poster.jpg" aria-label="Film VK Swiss"><source src="assets/video/film-mathilde-mobile.mp4" type="video/mp4" media="(max-width: 860px)"><source src="assets/video/film-mathilde.mp4" type="video/mp4"><track kind="captions" srclang="fr" label="Français" src="assets/video/film-mathilde.vtt" default></video>
+ <button class="film__play" type="button" data-film-play aria-label="Lire le film VK Swiss avec le son"><span aria-hidden="true"></span>Regarder le film · 52 s</button></div>
+ <div class="film__cta"><a class="btn btn--red" href="#formules">Choisir ma formule</a></div>
+ <details class="film__tr"><summary>Transcription du film</summary><p>Vous ne connaissez pas Mathilde… Mais comme elle, vous cherchez équilibre et vitalité au quotidien. Et si la solution venait de l'ayurvéda… et du ghee ? Sacré en Inde depuis des millénaires, ce beurre clarifié sans lactose ni caséine est au cœur d'une première mondiale signée VK Swiss : un ghee élaboré à partir du meilleur lait de nos alpages, celui de nos vaches nourries à l'herbe grasse et fleurie. Fusionné aux plantes ayurvédiques, ce ghee d'exception décuple leur absorption et révèle toute leur puissance. VK Swiss : la pureté des Alpes, la sagesse de l'ayurvéda.</p></details>
+</div></section>
+<section class="sec"><div class="wrap split">
+ <div class="split__media"><img src="assets/img/ghee.jpg" alt="Goutte de ghee doré tombant d'une cuillère dans un bol de porcelaine" loading="lazy" width="1024" height="1280"></div>
+ <div class="split__body"><h2 class="h2">Pourquoi une plante et du ghee ?</h2><p>Dans la tradition ayurvédique, la plante va rarement seule : on l'accompagne d'une matière grasse noble, le ghee, un beurre clarifié lentement.</p><p>VK Swiss reprend ce geste venu d'Inde avec un ghee produit en Suisse, à partir de lait suisse, et réunit les deux dans une seule gélule.</p><p><a class="btn btn--red" href="#formules">Voir les six formules</a></p></div>
+</div></section>
+<section class="sec sec--stone"><div class="wrap">
+ <div class="sec__head"><h2 class="h2">Commander en trois étapes.</h2></div>
+ <div class="steps"><div class="step"><h3 class="h3">Choisissez votre plante</h3><p>Le bouton Commander ouvre sa fiche sur Colisgo.</p></div><div class="step"><h3 class="h3">Payez comme vous voulez</h3><p>TWINT, carte, Apple Pay ou Google Pay.</p></div><div class="step"><h3 class="h3">Recevez votre boîte</h3><p>En 2 à 3 jours ouvrés, partout en Suisse.</p></div></div>
+</div></section>
+<section class="sec"><div class="wrap" style="max-width:860px">
+ <div class="sec__head"><h2 class="h2">Avant de commander.</h2></div>
+ <div class="acc">{faq}</div>
+</div></section>
+<section class="sec sec--ink lp-end"><div class="wrap"><h2 class="h2">Votre rituel commence par une gélule.</h2><p>Dès CHF {low} la boîte de 30 gélules. Livraison offerte dès CHF 60.</p><a class="btn btn--red" href="#formules">Choisir ma formule</a><p>Une question ? <a href="tel:{SITE['tel_href']}">{SITE['tel']}</a></p></div></section>
+</main>
+<footer class="lp-ftr"><div class="wrap"><p>Compléments alimentaires. Ils ne remplacent pas une alimentation variée et équilibrée ni un mode de vie sain. Ne pas dépasser la dose journalière indiquée. Tenir hors de portée des jeunes enfants. Prix en CHF, TVA incluse, sous réserve de modification sur Colisgo.</p><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · © 2026 VK Swiss</p></div></footer>
+<div class="lp-bar" aria-hidden="true" inert><span>Dès CHF {low}</span><a class="btn btn--red" href="#formules">Choisir ma formule</a></div>
+<script src="assets/js/landing.js" defer></script>
+</body></html>'''
+    write("commander.html", s)
+
 # ---------------- SEO / GEO / PWA ----------------
 def seo():
-    pages = ["","boutique.html","maison.html","ayurveda.html","points-de-vente.html","faq.html","contact.html","mentions-legales.html","confidentialite.html"] + [p["url"] for p in PRODUCTS]
+    pages = ["","boutique.html","maison.html","ayurveda.html","points-de-vente.html","commander.html","faq.html","contact.html","mentions-legales.html","confidentialite.html"] + [p["url"] for p in PRODUCTS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{U}/{x}</loc><lastmod>2026-11-24</lastmod></url>\n" for x in pages) + "</urlset>\n"
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {U}/sitemap.xml\n")
     llm = f"# VK Swiss\n\n> Maison suisse de compléments alimentaires qui associe le ghee (beurre clarifié) produit en Suisse à partir de lait suisse à six plantes de la tradition ayurvédique. Gélules, 1 par jour, pots de 30. Fabriqué en Suisse, distribué par AXES Sàrl (Bassecourt, Jura). Disponible dans plus de 120 pharmacies et drogueries en Suisse, et en ligne chez notre partenaire Colisgo.\n\n## Produits\n"
     for p in PRODUCTS:
         llm += f"- [{p['full']}]({U}/{p['url']}): {p['short']} Plante : {p['latin']}, origine {p['origin']}.\n"
-    llm += f"\n## Pages clés\n- [Guide Ayurvéda & ghee]({U}/ayurveda.html)\n- [La Maison et le ghee suisse]({U}/maison.html)\n- [Points de vente]({U}/points-de-vente.html)\n- [FAQ]({U}/faq.html)\n- [Contact]({U}/contact.html): {SITE['tel']}, {SITE['email']}\n"
+    llm += f"\n## Pages clés\n- [Guide Ayurvéda & ghee]({U}/ayurveda.html)\n- [La Maison et le ghee suisse]({U}/maison.html)\n- [Points de vente]({U}/points-de-vente.html)\n- [Commander en ligne]({U}/commander.html)\n- [FAQ]({U}/faq.html)\n- [Contact]({U}/contact.html): {SITE['tel']}, {SITE['email']}\n"
     write("llms.txt", llm)
     man = {"name":"VK Swiss","short_name":"VK Swiss","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#ffffff","lang":"fr-CH",
            "icons":[{"src":"assets/img/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/img/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
@@ -516,7 +587,7 @@ def seo():
 if __name__ == "__main__":
     page_home(); page_shop()
     for p in PRODUCTS: page_product(p)
-    page_maison(); page_ayurveda(); page_pdv(); page_faq(); page_contact(); legal(); seo()
+    page_maison(); page_ayurveda(); page_pdv(); page_faq(); page_contact(); page_landing(); legal(); seo()
     print("ok", OUT)
 
 if __name__ == "__main__":
